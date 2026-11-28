@@ -214,7 +214,7 @@ collections:
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Date", name: "date", widget: "date", format: "YYYY-MM-DD" }
+              - { label: "Date", name: "date", widget: "datetime", type: "date", format: "YYYY-MM-DD" }
               - { label: "Short excerpt", name: "excerpt", widget: "text" }
               - { label: "Photo", name: "image", widget: "image" }
 
