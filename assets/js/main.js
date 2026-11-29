@@ -1,4 +1,4 @@
-var WEB3FORMS_KEY = 'PASTE_YOUR_KEY_HERE';
+var WEB3FORMS_KEY = '5e8d3fa5-4854-4d6f-8d77-8502e935479d';
 
 // ---------- Mobile menu ----------
 (function () {
