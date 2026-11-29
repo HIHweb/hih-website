@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ site.data.site.meta.title }}</title>
+<title>{% if page.title %}{{ page.title }} | Holistic Impact Hub{% else %}{{ site.data.site.meta.title }}{% endif %}</title>
 <meta name="description" content="{{ site.data.site.meta.description }}">
-<link rel="canonical" href="{{ site.url }}/">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="icon" type="image/png" href="{{ '/assets/images/favicon-1.png' | relative_url }}">
   <link rel="shortcut icon" href="{{ '/assets/images/favicon-1.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/favicon-1.png' | relative_url }}">
@@ -15,7 +15,7 @@
 <meta property="og:title" content="{{ site.data.site.meta.title }}">
 <meta property="og:description" content="{{ site.data.site.meta.description }}">
 <meta property="og:image" content="{{ site.data.site.hero.image }}">
-<meta property="og:url" content="{{ site.url }}/">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@
 
 <header>
   <div class="nav">
-    <a href="/" class="brand"><img src="{{ site.data.site.branding.logo | relative_url }}" alt="" width="72" height="72">Holistic Impact Hub</a>
+    <a href="/" class="brand"><img src="{{ site.data.site.branding.logo | relative_url }}" alt="Holistic Impact Hub logo" width="72" height="72">Holistic Impact Hub</a>
     <nav class="links" id="primary-nav">
       <a href="/about-us.html">About</a>
       <a href="/our-programs.html">Programs</a>
@@ -74,7 +74,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand"><img src="{{ site.data.site.branding.logo | relative_url }}" alt="" width="76" height="76">Holistic Impact Hub</div>
+        <div class="foot-brand"><img src="{{ site.data.site.branding.logo | relative_url }}" alt="Holistic Impact Hub logo" width="76" height="76">Holistic Impact Hub</div>
         <p style="max-width:34ch; opacity:0.85; margin-bottom:20px;">{{ site.data.site.footer.tagline }}</p>
         <form id="newsletterForm" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="newsletter">
@@ -111,35 +111,4 @@
       </div>
       <div class="foot-col">
         <h5>Contact</h5>
-        <ul>
-          <li><a href="mailto:{{ site.data.site.contact.emails[0].address }}">{{ site.data.site.contact.emails[0].address }}</a></li>
-          <li>{{ site.data.site.contact.address_line1 }}</li>
-          <li>{{ site.data.site.contact.address_line2 }}</li>
-          <li><a href="tel:+25762356410">{{ site.data.site.contact.phone }}</a></li>
-          <li><a href="contact.html">Full contact page</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-row">
-      <span>&copy; <span id="year">2026</span> Holistic Impact Hub — Bujumbura, Burundi</span>
-      <span>Registered non-profit association (A.H.I.H) &middot; Ministerial Ordinance N°530/1548 of 30 May 2025 &middot; <a href="/privacy-policy.html">Privacy Policy</a></span>
-      <span><a href="/about-us.html">About</a> &middot; <a href="/our-programs.html">Programs</a> &middot; <a href="/contact.html">Contact</a></span>
-    </div>
-  </div>
-</footer>
-
-<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-<script>
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", function(user) {
-      if (!user) {
-        window.netlifyIdentity.on("login", function() {
-          document.location.href = "/admin/";
-        });
-      }
-    });
-  }
-</script>
-</body>
-</html>
+        <u
