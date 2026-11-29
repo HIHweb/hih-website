@@ -11,32 +11,36 @@ title: Donate & Support Us
   </div>
 </section>
 
-<section class="content-page">
+<section class="content-page" id="give">
   <div class="wrap">
     <div class="value-grid">
       <div class="value-card">
         <h3>One-time Gift</h3>
         <p>A single contribution that goes directly toward active programs — no amount is too small.</p>
+        <a href="#bank-transfer" style="display:inline-block; margin-top:14px; padding:10px 18px; background:var(--forest); color:#fff; border-radius:6px; text-decoration:none; font-weight:600;">Donate by bank transfer</a>
       </div>
       <div class="value-card">
         <h3>Monthly Giving</h3>
         <p>Recurring support helps us plan and sustain programs over the long term, with predictable funding.</p>
+        <a href="mailto:info@holisticimpacthub.org?subject=Monthly%20giving" style="display:inline-block; margin-top:14px; padding:10px 18px; background:var(--forest); color:#fff; border-radius:6px; text-decoration:none; font-weight:600;">Set up monthly giving</a>
       </div>
       <div class="value-card">
         <h3>In-Kind Support</h3>
         <p>Equipment, supplies, or professional services that directly support our program delivery.</p>
+        <a href="mailto:info@holisticimpacthub.org?subject=In-kind%20support" style="display:inline-block; margin-top:14px; padding:10px 18px; background:var(--forest); color:#fff; border-radius:6px; text-decoration:none; font-weight:600;">Offer in-kind support</a>
       </div>
     </div>
 
     <div class="prose" style="margin-top:50px;">
       <h2>How to give</h2>
-      <p>To make a donation or discuss in-kind support, please reach out directly — we'll walk you through the options and make sure your contribution reaches exactly where you'd like it to go.</p>
+      <p>You can give by bank transfer using the details below. For monthly giving, in-kind support, or any question about your donation, email us and we will walk you through the options and make sure your contribution reaches exactly where you would like it to go.</p>
       <p><strong>Email:</strong> <a href="mailto:info@holisticimpacthub.org" style="color:var(--forest); text-decoration:underline;">info@holisticimpacthub.org</a></p>
+      <p>Holistic Impact Hub is a registered non-profit association in Burundi (Ministerial Ordinance N°530/1548 of 30 May 2025), based on Olympic Avenue, Muha-Nyabugete Phase II, Bujumbura.</p>
     </div>
 
     {% assign bank = site.data.site.contact.bank %}
     {% if bank.bank_name and bank.account_number %}
-    <div class="value-card" style="margin-top:40px; max-width:520px;">
+    <div class="value-card" id="bank-transfer" style="margin-top:40px; max-width:520px;">
       <h3>Bank Transfer Details</h3>
       <p style="margin-bottom:6px;"><strong>Bank:</strong> {{ bank.bank_name }}</p>
       <p style="margin-bottom:6px;"><strong>Account name:</strong> {{ bank.account_name }}</p>
