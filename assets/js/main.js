@@ -1,3 +1,5 @@
+var WEB3FORMS_KEY = 'PASTE_YOUR_KEY_HERE';
+
 // ---------- Mobile menu ----------
 (function () {
   const toggle = document.getElementById('menuToggle');
@@ -59,30 +61,39 @@
   counters.forEach(function (el) { observer.observe(el); });
 })();
 
-// ---------- Forms (Netlify Forms) ----------
+// ---------- Forms (Web3Forms) ----------
 (function () {
-  function wire(form, note, okMsg) {
+  function wire(form, note, okMsg, subject) {
     if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var trap = form.querySelector('[name="bot-field"]');
+      if (trap && trap.value) return;
       var btn = form.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString()
-      }).then(function (r) {
-        if (!r.ok) throw new Error('fail');
-        if (note) note.textContent = okMsg;
-        form.reset();
-      }).catch(function () {
-        if (note) note.textContent = 'Sorry, that could not be sent. Please email info@holisticimpacthub.org.';
-      }).then(function () { if (btn) btn.disabled = false; });
+      if (note) note.textContent = 'Sending...';
+      var data = new FormData(form);
+      data.delete('form-name');
+      data.delete('bot-field');
+      data.append('access_key', WEB3FORMS_KEY);
+      if (!data.get('subject')) data.set('subject', subject);
+      data.set('from_name', 'Holistic Impact Hub Website');
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.success) throw new Error('fail');
+          if (note) note.textContent = okMsg;
+          form.reset();
+        })
+        .catch(function () {
+          if (note) note.textContent = 'Sorry, that could not be sent. Please email info@holisticimpacthub.org.';
+        })
+        .then(function () { if (btn) btn.disabled = false; });
     });
   }
   var cf = document.getElementById('contactForm');
-  wire(cf, cf && cf.querySelector('.form-note'), 'Thank you. Your message has been sent and we will reply soon.');
-  wire(document.getElementById('newsletterForm'), document.getElementById('newsletterNote'), 'Thank you for subscribing.');
+  wire(cf, cf && cf.querySelector('.form-note'), 'Thank you. Your message has been sent and we will reply soon.', 'New message from the website contact form');
+  wire(document.getElementById('newsletterForm'), document.getElementById('newsletterNote'), 'Thank you for subscribing.', 'New newsletter subscriber');
 })();
 
 // ---------- Footer year ----------
